@@ -1,5 +1,5 @@
 import type { Context } from 'cordis'
-import { httpFetch, resolveFromBaseUrl } from '@chatluna/utils'
+import { httpFetch, resolveDataPath } from '@chatluna/utils'
 import type {} from '@cordisjs/plugin-http'
 import type {} from '@chatluna/tool'
 import type {} from 'chatluna-plugin-takumi'
@@ -22,5 +22,5 @@ export function apply(ctx: Context, config: Config) {
   const toolbox = new Toolbox(config, mojang, new CardRenderer(ctx.takumi, mojang, lifetime.signal), ctx.logger, lifetime.signal)
   registerCommands(ctx, config, toolbox)
   if (config.tools) ctx.inject(['tools'], (ctx) => registerTools(ctx, config, toolbox, lifetime.signal))
-  if (config.broadcast) startBroadcast(ctx, config, toolbox, resolveFromBaseUrl(ctx.baseUrl, 'data/chatluna/mc-toolbox/versions.json'))
+  if (config.broadcast) startBroadcast(ctx, config, toolbox, resolveDataPath(ctx, 'data/chatluna/mc-toolbox/versions.json'))
 }
