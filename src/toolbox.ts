@@ -1,3 +1,4 @@
+import type { LoggerSink } from '@chatluna/utils'
 import { h } from '@satorijs/core'
 import type { Context } from 'cordis'
 import type { Config, Output } from './config'
@@ -14,7 +15,7 @@ export interface ServerResult {
   error?: string
 }
 
-export type Logger = Pick<Context['logger'], 'warn' | 'debug'>
+export type Logger = Pick<LoggerSink, 'warn' | 'debug'>
 
 export function errorMessage(error: unknown, logger: Logger): string {
   if (error instanceof QueryError || error instanceof LookupError) return error.message

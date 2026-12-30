@@ -1,3 +1,4 @@
+import { loggerOf } from '@chatluna/utils'
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import type { Context } from 'cordis'
@@ -50,17 +51,17 @@ export function startBroadcast(ctx: Context, config: Config, toolbox: Toolbox, f
       // The first run only records a baseline, so enabling the feature does not announce an old version.
       if (!seen) return
       for (const version of pendingUpdates(seen, latest, config)) {
-        ctx.logger.info('new %s %s', version.type, version.id)
+        loggerOf(ctx).info('new %s %s', version.type, version.id)
         const message = await toolbox.updateMessage(await toolbox.update(version), config.output)
         for (const target of config.targets) {
           const route = routeOf({ platform: target.platform, selfId: target.selfId, isDirect: false, guildId: target.channelId, channelId: target.channelId, userId: '' })
           await ctx.chat.send(route, message, { hold: true }).catch((error: unknown) => {
-            ctx.logger.warn('broadcast to %s:%s failed: %s', target.platform, target.channelId, error)
+            loggerOf(ctx).warn('broadcast to %s:%s failed: %s', target.platform, target.channelId, error)
           })
         }
       }
     } catch (error) {
-      ctx.logger.warn('version check failed: %s', error)
+      loggerOf(ctx).warn('version check failed: %s', error)
     } finally {
       checking = false
     }

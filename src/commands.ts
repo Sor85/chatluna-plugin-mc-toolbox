@@ -1,3 +1,4 @@
+import { loggerOf } from '@chatluna/utils'
 import type { Context } from 'cordis'
 import { h } from '@satorijs/core'
 import type {} from 'koishi'
@@ -47,7 +48,7 @@ export function registerCommands(ctx: Context, config: Config, toolbox: Toolbox)
         if (!profile) return h.escape(`未找到玩家 ${player}`)
         return await toolbox.playerMessage(profile, outputOf(options, config))
       } catch (error) {
-        return h.escape(errorMessage(error, ctx.logger))
+        return h.escape(errorMessage(error, loggerOf(ctx)))
       }
     })
 
@@ -59,7 +60,7 @@ export function registerCommands(ctx: Context, config: Config, toolbox: Toolbox)
       try {
         return await toolbox.versionsMessage(outputOf(options, config))
       } catch (error) {
-        return h.escape(errorMessage(error, ctx.logger))
+        return h.escape(errorMessage(error, loggerOf(ctx)))
       }
     })
 }
