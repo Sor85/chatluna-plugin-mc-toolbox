@@ -10,6 +10,7 @@ ChatLuna v2 的 Minecraft 工具箱插件（服务器查询、玩家查询、Jav
 - 宿主 `yarn dev` 会热重载 `external/` 下的源码与 `chatluna.yml`；新增依赖后需完整重启 launcher 与 worker。
 - 端到端测试只使用独立 onebot-sandbox 测试空间。令牌只从环境变量传入，不写进源码或测试报告。
 - 不自行创建分支、提交或发布。
+- 发布到 npm 由 GitHub Actions 完成：推送 `v<版本>` 标签触发 `.github/workflows/publish.yml`，流程在 `sor85-chatluna-plugins/plugin-ci`。发版在 `CHANGELOG.md` 写「## 未发布」段落并提交推送后，运行 `node ../plugin-ci/scripts/release.mjs .`。`scripts/publish.mjs` 只用于 `--dry-run` 演练或 Actions 不可用时的应急发布：它发布后也会推送标签，会再触发一次 Actions 并因版本已存在而失败。
 
 ## 跨领域约定
 
